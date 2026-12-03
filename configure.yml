@@ -1,0 +1,22 @@
+---
+- name: Demonstrate post-provisioning configuration
+  hosts: linux_lab
+  become: true
+  tasks:
+    - name: Ensure application directory exists
+      ansible.builtin.file:
+        path: /opt/demo-app
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Write a deployment marker
+      ansible.builtin.copy:
+        dest: /opt/demo-app/README.txt
+        content: |
+          Managed by the Terraform-to-Ansible demonstration workflow.
+          Replace this marker with application-specific configuration.
+        owner: root
+        group: root
+        mode: "0644"
